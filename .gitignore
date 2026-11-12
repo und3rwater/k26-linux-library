@@ -66,3 +66,15 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# библиотека
+lib/*
+!lib/README.md
+DataAccessLibTestProject*
+
+   # образы дисков
+   *.img
+   *.vhd
+   *.vhdx
+   *.vmdk
+   *.qcow2
