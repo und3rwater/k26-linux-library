@@ -67,17 +67,34 @@
  
 ## Структура репозитория
  
-```
-k26-linux-library/
-├── CMakeLists.txt  # сборка проекта (Окружение и сборка)
-├── porting/
-│   ├── A/          # Портирование А
-│   └── B/          # Портирование Б
-├── images/
-│   ├── A/          # Образы А
-│   └── B/          # Образы Б
+```text
+k26-dataaccess-tests/
+├── CMakeLists.txt
+├── README.md
+├── examples/
+│   └── smoke/                 # демо: загрузка библиотеки (Windows и dlopen-вариант)
+├── stub/                      # заглушка библиотеки с теми же экспортами (для проверки Linux-сборки)
 ├── tests/
-│   ├── A/          # Тестирование А
-│   ├── B/          # Тестирование Б
-│   └── common/     # общее для тестов
-└── docs/           # инструкции и заметки
+│   ├── CMakeLists.txt
+│   ├── common/                # Api.h/.cpp, fixtures, RAII, чтение манифестов, сравнение буферов
+│   ├── storage/
+│   ├── filesystem/
+│   ├── file_object/
+│   ├── directory_iterator/
+│   ├── errors/
+│   └── integration/
+├── images/
+│   ├── scripts/               # создание образов (Linux/WSL), verify
+│   ├── manifests/
+│   └── README.md
+├── docs/
+│   ├── project_overview.md
+│   ├── open_questions.md
+│   ├── api_matrix.md
+│   ├── dev_setup.md
+│   ├── testing_guide.md
+│   ├── test_images.md
+│   └── portability.md
+└── .github/workflows/         # windows.yml, linux-build.yml
+```
+
