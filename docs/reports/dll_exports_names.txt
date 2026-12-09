@@ -1,0 +1,1 @@
+objdump -p DataAccessLib.dll | grep -E ‘^\s+\[ *[0-9]+\] \+base’ | awk ‘{print $NF}’ | sort > dll_exports_names.txt
