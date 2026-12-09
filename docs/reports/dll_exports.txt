@@ -241,8 +241,21 @@
 	[ 160] +base[ 161]  00dc pcre2_substring_number_from_name_16
 	[ 220] +base[ 221]  00dd pcre2_substring_number_from_name_8
 
-4. РАСХОЖДЕНИЯ С ДОКУМЕНТАЦИЕЙ:
-- В документации заявлено ~65 функций.
-- Фактически в DLL экспортируется 222 функции (включая внутренние pcre2_ и служебные).
-- В DLL найдены функции, не описанные в документации (например: SetCacheDir, CreateFileHandleEx, GetFileDataStreamNameW и др.).
-- В документации есть функции, отсутствующие в DLL (например: RecognizeBufferCustomSignature).
+4. РАСХОЖДЕНИЯ С ДОКУМЕНТАЦИЕЙ И ЗАГОЛОВКАМИ:
+
+- В документации заявлено 65 функций. (Примечание: семейства вроде GetTimeFile[Create/Modify/...] и GetLastErrorString, GetLastErrorStringW в документации объединены в один пункт, но по факту это отдельные экспорты).
+- Фактически в DLL экспортируется 222 функции (включая внутренние pcre2 и служебные).
+
+ФУНКЦИИ, КОТОРЫХ НЕТ В DLL, НО ОНИ ОБЪЯВЛЕНЫ В ЗАГОЛОВКАХ (DataAccessLibConnect.h):
+- RecognizeBufferCustomSignature
+- RecognizeFileCustomSignature
+- PrintDebug
+Внимание: слой Api должен корректно обрабатывать их отсутствие (возвращать NULL, а не падать при вызове).
+
+ФУНКЦИИ, КОТОРЫЕ ЕСТЬ В DLL, НО НЕ ОПИСАНЫ В ДОКУМЕНТАЦИИ (ИХ МОЖНО ТЕСТИРОВАТЬ):
+- CreateFileHandleEx, CreateFileSystemLinearIteratorHandle, CreateFileSystemMaskIteratorHandle
+- SetCacheDir, SetUnpackDir, ForceDirectoryExport, PrintRootDirW
+- DirGetTimeFileCreate, DirGetTimeFileModify, DirGetTimeFileAccess, DirGetTimeFileRecordModify
+- DirGetFileDataSize, DirGetFileRecordId, DirGetFileStdAttributes
+- ReadDecodedData, GetDecodedDataSize
+- и другие.
