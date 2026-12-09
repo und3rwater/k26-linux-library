@@ -30,6 +30,8 @@
 ```bash
 file build/ваш_файл.exe
 ```
+Команда file build/ваш_файл.exe не работает в обычной PowerShell. Dыполнять в Git Bash или WSL; в PowerShell использовать objdump -f build\файл.exe и искать pei-x86-64.
+
 ## 3. Настройка в Linux (для образов и проверки сборки)
 
 ### 3.1. Установка компилятора и утилит
