@@ -1,3 +1,21 @@
+ОТЧЕТ ПО РЕЗУЛЬТАТАМ АНАЛИЗА DLL: DataAccessLib.dll
+======================================================
+
+1. РАЗРЯДНОСТЬ:
+- Команда проверки: objdump -f DataAccessLib.dll
+- Результат: pei-x86-64
+- Подтверждено: DLL 64-битная (x64).
+
+2. ИМПОРТЫ (ЗАВИСИМОСТИ):
+- Команда: objdump -p DataAccessLib.dll
+- Несистемные зависимости: ОТСУТСТВУЮТ. 
+- Библиотека зависит только от стандартных KERNEL32 и USER32. Дополнительные рантаймы (VCRUNTIME, libstdc++ и т.д.) не требуются.
+
+3. ЭКСПОРТЫ (СПИСОК ФУНКЦИЙ):
+- Всего экспортировано: 222 функции.
+- Имена обычные, без C++-декорирования.
+- Полный список:
+
 [Ordinal/Name Pointer] Table -- Ordinal Base 1
 	          Ordinal   Hint Name
 	[  44] +base[  45]  0000 CloseClusterIterator
@@ -222,3 +240,9 @@
 	[ 211] +base[ 212]  00db pcre2_substring_nametable_scan_8
 	[ 160] +base[ 161]  00dc pcre2_substring_number_from_name_16
 	[ 220] +base[ 221]  00dd pcre2_substring_number_from_name_8
+
+4. РАСХОЖДЕНИЯ С ДОКУМЕНТАЦИЕЙ:
+- В документации заявлено ~65 функций.
+- Фактически в DLL экспортируется 222 функции (включая внутренние pcre2_ и служебные).
+- В DLL найдены функции, не описанные в документации (например: SetCacheDir, CreateFileHandleEx, GetFileDataStreamNameW и др.).
+- В документации есть функции, отсутствующие в DLL (например: RecognizeBufferCustomSignature).
