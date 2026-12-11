@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "description": "План создания тестовых образов файловых систем для DataAccessLib",
+  "filesystems": [
+    {
+      "name": "FAT12",
+      "min_size_mb": 2,
+      "ref_size_mb": 4,
+      "cluster_size_bytes": 1024,
+      "tools": ["mkfs.fat -F 12 -s 4", "mtools"],
+      "verify_cmd": "fsck.fat -v",
+      "covers_tests": ["StorageTest", "FileSystemTest", "FileSystemIteratorTest"],
+      "notes": "Размер 2-3 MiB для гарантии < 4085 кластеров. При 4 MiB обязательна проверка fsck.fat."
+    },
+    {
+      "name": "FAT16",
+      "min_size_mb": 16,
+      "ref_size_mb": 16,
+      "tools": ["mkfs.fat -F 16", "mtools"],
+      "verify_cmd": "fsck.fat -v",
+      "covers_tests": ["StorageTest", "FileSystemTest"]
+    },
+    {
+      "name": "FAT32",
+      "min_size_mb": 40,
+      "ref_size_mb": 64,
+      "tools": ["mkfs.fat -F 32", "mtools"],
+      "verify_cmd": "fsck.fat -v",
+      "covers_tests": ["StorageTest", "FileSystemTest", "FileSystemIteratorTest"]
+    },
+    {
+      "name": "exFAT",
+      "min_size_mb": 8,
+      "ref_size_mb": 8,
+      "tools": ["mkfs.exfat", "mount (loop)"],
+      "verify_cmd": "dump.exfat",
+      "covers_tests": ["StorageTest", "FileSystemTest"],
+      "requires_root": true
+    },
+    {
+      "name": "NTFS",
+      "min_size_mb": 16,
+      "ref_size_mb": 16,
+      "tools": ["mkntfs", "mount (loop) + ntfscp"],
+      "verify_cmd": "ntfsinfo -m",
+      "covers_tests": ["StorageTest", "FileSystemTest", "FileSystemIteratorTest"],
+      "requires_root": true,
+      "notes": "ntfscp может не создавать каталоги и ставить текущее время. Рекомендуется loop-монтирование и запись времени в манифест."
+    },
+    {
+      "name": "ext2",
+      "min_size_mb": 8,
+      "ref_size_mb": 8,
+      "tools": ["mkfs.ext2 -d <dir>"],
+      "verify_cmd": "dumpe2fs -h",
+      "covers_tests": ["StorageTest", "FileSystemTest"]
+    },
+    {
+      "name": "ext3",
+      "min_size_mb": 8,
+      "ref_size_mb": 8,
+      "tools": ["mkfs.ext3 -d <dir>"],
+      "verify_cmd": "dumpe2fs -h",
+      "covers_tests": ["StorageTest", "FileSystemTest"]
+    },
+    {
+      "name": "ext4",
+      "min_size_mb": 8,
+      "ref_size_mb": 8,
+      "tools": ["mkfs.ext4 -d <dir>"],
+      "verify_cmd": "dumpe2fs -h",
+      "covers_tests": ["StorageTest", "FileSystemTest", "FileSystemIteratorTest"]
+    }
+  ],
+  "reference_tree": {
+    "mtime_fixed": "2024-01-01T00:00:00Z",
+    "tz": "UTC",
+    "unicode_norm": "NFC",
+    "files": [
+      {"path": "/hello.txt", "size": 5, "content": "Hello"},
+      {"path": "/empty.txt", "size": 0, "content": ""},
+      {"path": "/small.bin", "size": 100, "content_rule": "byte[i] = (i * 7 + 3) mod 251, где i начинается с 0"},
+      {"path": "/multi_cluster.bin", "size": 200000, "content_rule": "byte[i] = (i * 7 + 3) mod 251, где i начинается с 0"},
+      {"path": "/dir1/dir2/nested.txt", "size": 6, "content": "Nested"},
+      {"path": "/dir with space/file one.txt", "size": 3, "content": "One"},
+      {"path": "/Кириллица/файл.txt", "size": 12, "content": "Привет", "encoding": "UTF-8"},
+      {"path": "/stream.txt", "size": 5, "content": "Hello", "only_for": ["NTFS"], "ads": {"name": "secret", "content": "SecretData", "size": 10}}
+    ],
+    "script": "make_tree.sh"
+  }
+}
