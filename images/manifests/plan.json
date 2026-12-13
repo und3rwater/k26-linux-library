@@ -1,0 +1,77 @@
+{
+  "project": "DataAccessLib Testing",
+  "description": "План контейнерных образов (MBR/GPT)",
+  "images": [
+    {
+      "image": "raw_fat32.img",
+      "size_mib": 64,
+      "sector_size": 512,
+      "partition_table": "none",
+      "filesystem": "FAT32",
+      "offset": 0
+    },
+    {
+      "image": "mbr_single.img",
+      "size_mib": 64,
+      "sector_size": 512,
+      "partition_table": "MBR",
+      "partitions": [
+        {"number": 1, "start": 2048, "size": 129024, "type": "0x0C", "fs": "FAT32"}
+      ]
+    },
+    {
+      "image": "mbr_multi.img",
+      "size_mib": 128,
+      "sector_size": 512,
+      "partition_table": "MBR",
+      "partitions": [
+        {"number": 1, "start": 2048, "size": 81920, "type": "0x0C", "fs": "FAT32"},
+        {"number": 2, "start": 86016, "size": 65536, "type": "0x83", "fs": "ext4"},
+        {"number": 3, "start": 153600, "size": 16384, "type": "0x83", "fs": null}
+      ]
+    },
+    {
+      "image": "gpt_single.img",
+      "size_mib": 64,
+      "sector_size": 512,
+      "partition_table": "GPT",
+      "disk_guid": "00000000-0000-0000-0000-000000000001",
+      "partitions": [
+        {"number": 1, "start": 2048, "size": 126976, "name": "part1", "type_guid": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7", "part_guid": "11111111-1111-1111-1111-111111111111", "fs": "FAT32"}
+      ]
+    },
+    {
+      "image": "gpt_multi.img",
+      "size_mib": 128,
+      "sector_size": 512,
+      "partition_table": "GPT",
+      "disk_guid": "00000000-0000-0000-0000-000000000002",
+      "partitions": [
+        {"number": 1, "start": 2048, "size": 81920, "name": "part1", "type_guid": "EBD0A0A2-B9E5-4433-87C0-68B6B72699C7", "part_guid": "22222222-2222-2222-2222-222222222222", "fs": "FAT32"},
+        {"number": 2, "start": 86016, "size": 65536, "name": "part2", "type_guid": "0FC63DAF-8483-4772-8E79-3D69D8477DE4", "part_guid": "33333333-3333-3333-3333-333333333333", "fs": "ext4"},
+        {"number": 3, "start": 153600, "size": 16384, "name": "part3", "type_guid": "0FC63DAF-8483-4772-8E79-3D69D8477DE4", "part_guid": "44444444-4444-4444-4444-444444444444", "fs": null}
+      ]
+    },
+    {
+      "image": "gpt_4k.img",
+      "size_mib": 64,
+      "sector_size": 4096,
+      "partition_table": "GPT",
+      "disk_guid": "00000000-0000-0000-0000-000000000003",
+      "partitions": [
+        {"number": 1, "start": 256, "size": 15360, "name": "part1", "type_guid": "0FC63DAF-8483-4772-8E79-3D69D8477DE4", "part_guid": "55555555-5555-5555-5555-555555555555", "fs": "ext4"}
+      ]
+    }
+  ],
+  "negative_images": [
+    {"image": "empty_1mib.img", "size_mib": 1, "defect": "all zeros", "expected": "error or no partitions"},
+    {"image": "zero_size.img", "size_bytes": 0, "defect": "empty file", "expected": "error (STORAGE_ERROR)"},
+    {"image": "truncated_in_table.img", "source": "mbr_single.img", "size_bytes": 300, "defect": "cut in MBR table", "expected": "error or safe read"},
+    {"image": "truncated_in_fs.img", "source": "mbr_single.img", "size_mib": 10, "defect": "cut in FS", "expected": "error or partial read, no crash"},
+    {"image": "mbr_bad_signature.img", "defect": "0x55AA removed", "expected": "error (not MBR)"},
+    {"image": "mbr_overlap.img", "defect": "overlapping partitions", "expected": "error or both listed"},
+    {"image": "mbr_partition_beyond_end.img", "defect": "partition exceeds file size", "expected": "error or truncated read"},
+    {"image": "gpt_bad_header_crc.img", "defect": "bad header CRC", "expected": "error or ignore header"},
+    {"image": "gpt_missing_backup.img", "defect": "backup GPT erased", "expected": "error or use primary"}
+  ]
+}
