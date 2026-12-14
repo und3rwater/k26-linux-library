@@ -48,35 +48,37 @@
 
 Владелец: Матвей
 
+Образы по обозначениям из сценариев: F — FAT32 без таблицы разделов, E — Ext4 без таблицы разделов, P — раздел FAT32 с ненулевым смещением в образе диска.
+
 | Функция | Происхождение | Контракт изучен | Позитивный тест | Негативный тест | Интеграционный тест | Образ | Владелец |
 |---|---|---|---|---|---|---|---|
-| `CreateFileSystemHandle` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `FastCreateFileSystemHandle` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetFileSystemType` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetFileSystemTypeString` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetFileSystemTypeStringW` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetNumberOfClusters` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetFileSystemSize` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetFileSystemClusterSize` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetClusterIterator` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `ClusterFirst` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `ClusterNext` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `ClusterIsDone` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `ClusterIsUsed` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetCurrentCluster` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `CloseClusterIterator` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `SetFileSystemPosition` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `ReadFileSystemData` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `ReadClustersByNumber` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `CloseFileSystemHandle` | документирована | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `CreateFileSystemLinearIteratorHandle` | нет в документации | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `CreateFileSystemMaskIteratorHandle` | нет в документации | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetUsedSpaceSize` | нет в документации | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetVolumeInfo` | нет в документации | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetVolumeLabel` | нет в документации | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetVolumeLabelW` | нет в документации | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetVolumeSerial` | нет в документации | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
-| `GetVolumeSerialW` | нет в документации | ☐ | ☐ | ☐ | ☐ | fs_*, разделы mbr_* и gpt_* | Матвей |
+| `CreateFileSystemHandle` | документирована | ◐ (FS-Q1) | ☐ | ☐ | ☐ | F | Матвей |
+| `FastCreateFileSystemHandle` | документирована | ☑ | ☐ | ☐ | ☐ | F, P | Матвей |
+| `GetFileSystemType` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F, E | Матвей |
+| `GetFileSystemTypeString` | документирована | ◐ (FS-Q2, FS-Q3) | ☐ | ☐ | ☐ | F | Матвей |
+| `GetFileSystemTypeStringW` | документирована | ◐ (FS-Q2, FS-Q3) | ☐ | ☐ | ☐ | F | Матвей |
+| `GetNumberOfClusters` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F, E | Матвей |
+| `GetFileSystemSize` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F, P | Матвей |
+| `GetFileSystemClusterSize` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F, E | Матвей |
+| `GetClusterIterator` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F, E | Матвей |
+| `ClusterFirst` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F, E | Матвей |
+| `ClusterNext` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F | Матвей |
+| `ClusterIsDone` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F | Матвей |
+| `ClusterIsUsed` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F | Матвей |
+| `GetCurrentCluster` | документирована | ◐ (FS-Q4) | ☐ | ☐ | ☐ | F | Матвей |
+| `CloseClusterIterator` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F | Матвей |
+| `SetFileSystemPosition` | документирована | ☑ | ☐ | ☐ | ☐ | F | Матвей |
+| `ReadFileSystemData` | документирована | ◐ (FS-Q2, FS-Q4) | ☐ | ☐ | ☐ | F | Матвей |
+| `ReadClustersByNumber` | документирована | ◐ (FS-Q4) | ☐ | ☐ | ☐ | F | Матвей |
+| `CloseFileSystemHandle` | документирована | ◐ (FS-Q2) | ☐ | ☐ | ☐ | F | Матвей |
+| `CreateFileSystemLinearIteratorHandle` | документирована (дополнение) | ☑ | ☐ | ☐ | ☐ | F, E (эталонное дерево файлов) | Матвей |
+| `CreateFileSystemMaskIteratorHandle` | документирована (дополнение) | ☑ | ☐ | ☐ | ☐ | F, E (имена, подходящие и не подходящие под маску) | Матвей |
+| `GetUsedSpaceSize` | документирована (дополнение) | ☑ | ☐ | ☐ | ☐ | F, E (известный объём занятых кластеров) | Матвей |
+| `GetVolumeInfo` | документирована (дополнение) | ☑ | ☐ | ☐ | ☐ | F, E (эталонные параметры тома) | Матвей |
+| `GetVolumeLabel` | документирована (дополнение) | ☑ | ☐ | ☐ | ☐ | F, E (известная метка и том без метки) | Матвей |
+| `GetVolumeLabelW` | документирована (дополнение) | ☑ | ☐ | ☐ | ☐ | F, E (метка с кириллицей и том без метки) | Матвей |
+| `GetVolumeSerial` | документирована (дополнение) | ☑ | ☐ | ☐ | ☐ | F, E (известный серийный номер) | Матвей |
+| `GetVolumeSerialW` | документирована (дополнение) | ☑ | ☐ | ☐ | ☐ | F, E (известный серийный номер) | Матвей |
 
 ## File Object
 
