@@ -28,23 +28,49 @@
 
 | Функция | Происхождение | Контракт изучен | Позитивный тест | Негативный тест | Интеграционный тест | Образ | Владелец |
 |---|---|---|---|---|---|---|---|
-| `CreateStorageHandle` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `GetStorageType` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `GetPhysicalDriveInfo` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `GetNumberOfPartitions` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `GetPartitionInfoByNumber` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `GetStorageBlockSize` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `SetStorageBlockSize` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `GetStorageIterator` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `StorageBlockFirst` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `StorageBlockNext` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `StorageBlockIsDone` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `CloseStorageIterator` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `SetStoragePosition` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `ReadStorageData` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `RecognizeFileSystem` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `CloseStorageHandle` | документирована | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
-| `GetStoragePosition` | нет в документации | ☐ | ☐ | ☐ | ☐ | mbr_*, gpt_*, raw_fat32, негативные образы | Кирилл |
+| `CreateStorageHandle` | документирована | ☑ | ☐ | ☐ | ☐ | R, M, D, Z | Кирилл |
+| `GetStorageType` | документирована | ☑ | ☐ | ☐ | ☐ | R, M, D | Кирилл |
+| `GetPhysicalDriveInfo` | документирована | ◐ | ☐ | ☐ | ☐ | M, ручной | Кирилл |
+| `GetNumberOfPartitions` | документирована | ◐ | ☐ | ☐ | ☐ | M, G, K, R | Кирилл |
+| `GetPartitionInfoByNumber` | документирована | ◐ | ☐ | ☐ | ☐ | M, G, K | Кирилл |
+| `GetStorageBlockSize` | документирована | ◐ | ☐ | ☐ | ☐ | R, M, K | Кирилл |
+| `SetStorageBlockSize` | документирована | ☑ | ☐ | ☐ | ☐ | R, M | Кирилл |
+| `GetStorageIterator` | документирована | ☑ | ☐ | ☐ | ☐ | R, M | Кирилл |
+| `StorageBlockFirst` | документирована | ◐ | ☐ | ☐ | ☐ | M, R | Кирилл |
+| `StorageBlockNext` | документирована | ◐ | ☐ | ☐ | ☐ | M, R | Кирилл |
+| `StorageBlockIsDone` | документирована | ☑ | ☐ | ☐ | ☐ | R, Z | Кирилл |
+| `CloseStorageIterator` | документирована | ☑ | ☐ | ☐ | ☐ | M, R | Кирилл |
+| `SetStoragePosition` | документирована | ◐ | ☐ | ☐ | ☐ | R, M, G | Кирилл |
+| `ReadStorageData` | документирована | ◐ | ☐ | ☐ | ☐ | R, M, G, Z, X | Кирилл |
+| `RecognizeFileSystem` | документирована | ◐ | ☐ | ☐ | ☐ | R, M, G, K, X | Кирилл |
+| `CloseStorageHandle` | документирована | ☑ | ☐ | ☐ | ☐ | R, M | Кирилл |
+| `GetStoragePosition` | документирована (дополнение) | ☑ | ☐ | ☐ | ☐ | R, M | Кирилл |
+
+### Параметры и результаты Storage
+
+[Тест-кейсы и обозначения образов](test_cases/storage.md) · [Открытые вопросы](open_questions.md)
+
+В разделе 3.2 основного руководства описано 16 функций. Контракт `GetStoragePosition` приведён в `Additional Documentation.md`. В таблице h — открытое хранилище, i — его итератор. Оба дескриптора имеют тип int. Смещения и размеры блоков заданы в байтах. Области нумеруются с 1.
+
+| Вызов | Результат | Условия и проверка | Сценарии |
+|---|---|---|---|
+| `CreateStorageHandle(const wchar_t* fileName)` | `int` | Путь к файлу или каталогу в UTF-16 с завершающим нулём. Дескриптор h либо STORAGE_ERROR (−1). | ST-01 |
+| `GetStorageType(h)` | `StorageType` | Открытое хранилище. Для образа ImageFile, для каталога DirectoryFile, ошибка ErrorType (−1). ST-Q1. | ST-02 |
+| `GetPhysicalDriveInfo(h)` | `PhysicalDriveInfoStruct` | Для успешного запроса нужен физический диск. При ошибке Error = true. Возврат структуры по значению требует сверки ABI. ST-Q2. | ST-03 |
+| `GetNumberOfPartitions(h)` | `int` | Число областей N, включая служебные области и промежутки. Код сбоя требует уточнения. ST-Q3. | ST-04 |
+| `GetPartitionInfoByNumber(h, unsigned int n, PartitionInfoStruct* out)` | `bool` | Открытое хранилище и доступная структура. При успехе true и данные области, при неверном номере false. ST-Q3. | ST-05 |
+| `GetStorageBlockSize(h)` | `uint32_t` | Открытое хранилище. Размер блока в байтах, ошибка 0. Для образа по § 3.2.6 исходно 64 байта, ST-Q4. | ST-06 |
+| `SetStorageBlockSize(h, uint32_t blockSize)` | `bool` | Для образа положительный размер в байтах. Успех true, ошибка false. Нуль и верхняя граница требуют сверки, ST-Q4. | ST-07 |
+| `GetStorageIterator(h)` | `int` | Хранилище остаётся открытым до закрытия итератора. Возвращает i либо −1 при ошибке. ST-Q5. | ST-08 |
+| `StorageBlockFirst(i)` | `void` | Открытый итератор. Устанавливает начало обхода. Результат проверяется через IsDone и данные. ST-Q5. | ST-09 |
+| `StorageBlockNext(i)` | `void` | После First, пока обход не окончен. Переход на следующий блок. ST-Q5. | ST-10 |
+| `StorageBlockIsDone(i)` | `bool` | После First. true после последнего блока или при нулевой длине, иначе false. Для неверного i результат не определён, ST-Q5. | ST-11 |
+| `CloseStorageIterator(i)` | `void` | Закрыть итератор один раз до закрытия хранилища. ST-Q5. | ST-12 |
+| `SetStoragePosition(h, int64_t newPosition, OriginEnum newOrigin)` | `bool` | Смещение в байтах от начала, текущей позиции или конца. Успех true, за границами false. ST-Q6. | ST-13 |
+| `ReadStorageData(h, int64_t bytesToRead, uint8_t* dataBuffer)` | `int64_t` | Открытый h, буфер не меньше запроса. Возвращает число байт или READ_ERROR (−1). ST-Q6. | ST-14 |
+| `RecognizeFileSystem(h, uint64_t startOffset)` | `FileSystemTypeEnum` | Абсолютное байтовое смещение. Читает 2048 байт. Возвращает тип ФС либо FS_Error при ошибке. ST-Q7. | ST-15 |
+| `CloseStorageHandle(h)` | `void` | Все дочерние ресурсы закрыты. Завершает работу с h. ST-Q5. | ST-16 |
+| `GetStoragePosition(h)` | `int64_t` | Открытое хранилище. Позиция в байтах относительно начала, ошибка READ_ERROR (−1). | Дополнение |
 
 ## FileSystem
 
