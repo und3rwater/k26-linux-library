@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include "../common/Api.h"
 #include "../common/Handles.h"
+#include <cstdlib>
 #include <type_traits>
 #include <iostream>
 
@@ -156,6 +157,12 @@ TEST(ApiTests, HandleOwnership) {
     checkHandle<dal::DirIterator>();
 }
 TEST(ApiTests, StructureLayout) {
+    EXPECT_EQ(sizeof(dal::FileSystemTypeEnum), 4u);
+    EXPECT_EQ(sizeof(dal::OriginEnum), 4u);
+    EXPECT_EQ(sizeof(dal::DirectoryIteratorMode), 4u);
+    EXPECT_EQ(sizeof(dal::StorageType), 4u);
+    EXPECT_EQ(sizeof(dal::OpenStorageMode), 4u);
+    EXPECT_EQ(sizeof(dal::SmartStatus), 4u);
     EXPECT_EQ(sizeof(dal::PhysicalDriveInfoStruct), 136u);
     EXPECT_EQ(offsetof(dal::PhysicalDriveInfoStruct, Size), 128u);
     EXPECT_EQ(sizeof(dal::PartitionInfoStruct), 152u);
@@ -190,7 +197,7 @@ TEST(ErrorsTests, MissingImage)
 
     ASSERT_FALSE(std::filesystem::exists(path));
 
-    const auto wide = path.wstring();
+    const auto wide = dal::ToWide(path.u8string());
     const bool before = lib.HasError();
 
     dal::Storage handle(
@@ -222,6 +229,34 @@ TEST(ErrorsTests, ListErrorsSmoke)
     ASSERT_NE(lib.ListErrors, nullptr);
 
     ASSERT_NO_THROW(lib.ListErrors());
+}
+
+TEST(ErrorsTests, ImageErrorTransition)
+{
+    const char* image = std::getenv("DAL_TEST_IMAGE");
+    if (!image || !*image)
+        GTEST_SKIP() << "Set DAL_TEST_IMAGE to a known-good image copy";
+
+    const auto path = std::filesystem::u8path(image);
+    ASSERT_TRUE(std::filesystem::is_regular_file(path)) << image;
+    const auto missing = path.parent_path() / "dal_missing_97bfc35e.img";
+    ASSERT_FALSE(std::filesystem::exists(missing));
+
+    dal::Library lib;
+    std::string error;
+    ASSERT_TRUE(lib.load(DAL_LIBRARY_PATH, error)) << error;
+    if (lib.HasError())
+        GTEST_SKIP() << "DLL initialization error";
+
+    const auto validPath = dal::ToWide(path.u8string());
+    dal::Storage valid(lib.CreateStorageHandle(validPath.c_str()), lib.CloseStorageHandle);
+    ASSERT_NE(valid.get(), dal::STORAGE_ERROR);
+    ASSERT_FALSE(lib.HasError());
+
+    const auto badPath = dal::ToWide(missing.u8string());
+    dal::Storage invalid(lib.CreateStorageHandle(badPath.c_str()), lib.CloseStorageHandle);
+    EXPECT_EQ(invalid.get(), dal::STORAGE_ERROR);
+    EXPECT_TRUE(lib.HasError());
 }
 
 TEST(ErrorsTests, NoErrorState)
