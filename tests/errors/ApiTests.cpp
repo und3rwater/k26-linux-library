@@ -4,6 +4,44 @@
 #include <type_traits>
 #include <iostream>
 
+TEST(ApiTests, AdditionalExports)
+{
+    dal::Library lib;
+    std::string error;
+    ASSERT_TRUE(lib.load(DAL_LIBRARY_PATH, error)) << error;
+    EXPECT_NE(lib.CreateFileHandleEx, nullptr);
+    EXPECT_NE(lib.FileIsAllocated, nullptr);
+    EXPECT_NE(lib.GetFileDataStreamNameW, nullptr);
+    EXPECT_NE(lib.GetFilePositionAbsoluteOffset, nullptr);
+    EXPECT_NE(lib.GetFileRecord, nullptr);
+    EXPECT_NE(lib.GetDecodedDataSize, nullptr);
+    EXPECT_NE(lib.ReadDecodedData, nullptr);
+    EXPECT_NE(lib.DirFileIsAllocated, nullptr);
+    EXPECT_NE(lib.DirGetFileDataSize, nullptr);
+    EXPECT_NE(lib.DirGetFileRecordId, nullptr);
+    EXPECT_NE(lib.DirGetTimeFileCreate, nullptr);
+    EXPECT_NE(lib.DirGetTimeFileModify, nullptr);
+    EXPECT_NE(lib.DirGetTimeFileAccess, nullptr);
+    EXPECT_NE(lib.DirGetTimeFileRecordModify, nullptr);
+    EXPECT_NE(lib.ForceDirectoryExport, nullptr);
+    lib.close();
+    EXPECT_EQ(lib.CreateFileHandleEx, nullptr);
+    EXPECT_EQ(lib.FileIsAllocated, nullptr);
+    EXPECT_EQ(lib.GetFileDataStreamNameW, nullptr);
+    EXPECT_EQ(lib.GetFilePositionAbsoluteOffset, nullptr);
+    EXPECT_EQ(lib.GetFileRecord, nullptr);
+    EXPECT_EQ(lib.GetDecodedDataSize, nullptr);
+    EXPECT_EQ(lib.ReadDecodedData, nullptr);
+    EXPECT_EQ(lib.DirFileIsAllocated, nullptr);
+    EXPECT_EQ(lib.DirGetFileDataSize, nullptr);
+    EXPECT_EQ(lib.DirGetFileRecordId, nullptr);
+    EXPECT_EQ(lib.DirGetTimeFileCreate, nullptr);
+    EXPECT_EQ(lib.DirGetTimeFileModify, nullptr);
+    EXPECT_EQ(lib.DirGetTimeFileAccess, nullptr);
+    EXPECT_EQ(lib.DirGetTimeFileRecordModify, nullptr);
+    EXPECT_EQ(lib.ForceDirectoryExport, nullptr);
+}
+
 TEST(ApiTests, MissingLibrary)
 {
     dal::Library lib;

@@ -25,6 +25,21 @@ void* Library::symbol(const char* name) const {
 }
 void Library::close() noexcept {
  HasError=nullptr;
+ CreateFileHandleEx=nullptr;
+ FileIsAllocated=nullptr;
+ GetFileDataStreamNameW=nullptr;
+ GetFilePositionAbsoluteOffset=nullptr;
+ GetFileRecord=nullptr;
+ GetDecodedDataSize=nullptr;
+ ReadDecodedData=nullptr;
+ DirFileIsAllocated=nullptr;
+ DirGetFileDataSize=nullptr;
+ DirGetFileRecordId=nullptr;
+ DirGetTimeFileCreate=nullptr;
+ DirGetTimeFileModify=nullptr;
+ DirGetTimeFileAccess=nullptr;
+ DirGetTimeFileRecordModify=nullptr;
+ ForceDirectoryExport=nullptr;
  PrintDebug=nullptr;
  ListErrors=nullptr;
  GetLastErrorStringW=nullptr;
@@ -130,6 +145,22 @@ bool Library::load(const std::filesystem::path& path,std::string& error){
 #endif
  HasError=reinterpret_cast<PHasError>(symbol("HasError"));
  if(!HasError){error="Missing symbol: HasError";close();return false;}
+ // Optional for older libraries. Check before calling.
+ CreateFileHandleEx=reinterpret_cast<PCreateFileHandleEx>(symbol("CreateFileHandleEx"));
+ FileIsAllocated=reinterpret_cast<PFileIsAllocated>(symbol("FileIsAllocated"));
+ GetFileDataStreamNameW=reinterpret_cast<PGetFileDataStreamNameW>(symbol("GetFileDataStreamNameW"));
+ GetFilePositionAbsoluteOffset=reinterpret_cast<PGetFilePositionAbsoluteOffset>(symbol("GetFilePositionAbsoluteOffset"));
+ GetFileRecord=reinterpret_cast<PGetFileRecord>(symbol("GetFileRecord"));
+ GetDecodedDataSize=reinterpret_cast<PGetDecodedDataSize>(symbol("GetDecodedDataSize"));
+ ReadDecodedData=reinterpret_cast<PReadDecodedData>(symbol("ReadDecodedData"));
+ DirFileIsAllocated=reinterpret_cast<PDirFileIsAllocated>(symbol("DirFileIsAllocated"));
+ DirGetFileDataSize=reinterpret_cast<PDirGetFileDataSize>(symbol("DirGetFileDataSize"));
+ DirGetFileRecordId=reinterpret_cast<PDirGetFileRecordId>(symbol("DirGetFileRecordId"));
+ DirGetTimeFileCreate=reinterpret_cast<PDirGetTimeFileCreate>(symbol("DirGetTimeFileCreate"));
+ DirGetTimeFileModify=reinterpret_cast<PDirGetTimeFileModify>(symbol("DirGetTimeFileModify"));
+ DirGetTimeFileAccess=reinterpret_cast<PDirGetTimeFileAccess>(symbol("DirGetTimeFileAccess"));
+ DirGetTimeFileRecordModify=reinterpret_cast<PDirGetTimeFileRecordModify>(symbol("DirGetTimeFileRecordModify"));
+ ForceDirectoryExport=reinterpret_cast<PForceDirectoryExport>(symbol("ForceDirectoryExport"));
  PrintDebug=reinterpret_cast<PPrintDebug>(symbol("PrintDebug"));
  ListErrors=reinterpret_cast<PListErrors>(symbol("ListErrors"));
  if(!ListErrors){error="Missing symbol: ListErrors";close();return false;}
